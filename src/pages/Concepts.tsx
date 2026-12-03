@@ -56,7 +56,7 @@ function ConceptCard({
   return (
     <article
       id={`concept-${concept.id}`}
-      className={`concept-card card flex flex-col p-5 transition-shadow hover:border-neutral-400 ${
+      className={`concept-card card flex h-full flex-col p-5 transition-shadow hover:border-neutral-400 ${
         highlighted ? 'border-neutral-900 shadow-[0_0_0_3px_var(--shadow-lift)] ring-2 ring-neutral-900' : ''
       }`}
     >
@@ -160,21 +160,24 @@ export default function ConceptsPage() {
     <div className="min-h-screen bg-white text-neutral-900 antialiased">
       <Nav masteredCount={count} />
       <main className="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6">
-        <section className="py-10">
-          <h2 className="text-title">概念图鉴</h2>
-          <p className="text-body mt-3 max-w-2xl">
-            每张卡片四段式：考生原话 → 白话说清 → 动手演示 → 易错点。拖动滑块、点点按钮，把概念变成直觉。
-          </p>
-
-          <div className="relative mt-6 max-w-sm">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-neutral-400" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜索概念、原话或易错点…"
-              className="w-full rounded-lg border border-neutral-300 bg-white py-2 pr-3 pl-9 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
-            />
+        <section className="py-10 sm:py-12">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <h1 className="text-title">概念图鉴</h1>
+              <p className="text-body mt-3 max-w-2xl">
+                每张卡片四段式：考生原话 → 白话说清 → 动手演示 → 易错点。拖动滑块、点点按钮，把概念变成直觉。
+              </p>
+            </div>
+            <div className="relative w-full max-w-sm lg:w-80 lg:shrink-0">
+              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="搜索概念、原话或易错点…"
+                className="w-full rounded-lg border border-neutral-300 bg-white py-2.5 pr-3 pl-9 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+              />
+            </div>
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-2">

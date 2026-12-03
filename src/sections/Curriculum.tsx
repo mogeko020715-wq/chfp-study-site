@@ -15,7 +15,7 @@ export default function Curriculum() {
   const [view, setView] = useState<View>('story')
 
   return (
-    <section id="framework" className="mx-auto max-w-3xl scroll-mt-16 px-4 py-10 sm:px-6">
+    <section id="framework" className="mx-auto max-w-5xl scroll-mt-16 px-4 py-12 sm:px-6 sm:py-16">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-title">六大课程板块</h2>
         <div
@@ -47,17 +47,17 @@ export default function Curriculum() {
           ))}
         </div>
       </div>
-      <p className="text-body mt-3">
+      <p className="text-body mt-3 max-w-3xl">
         {view === 'story'
           ? '这六门课不是孤立的。把它们想象成给一个普通家庭做财务规划的标准流程，顺序和道理就都顺了：'
           : '点击板块进入导学：先用大白话把框架立起来，再往下钻章节笔记和闪卡。题量越大，越是复习的主战场。'}
       </p>
 
       {view === 'story' ? (
-        <>
-          <ol className="mt-8 space-y-0">
+        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
+          <ol className="space-y-0">
             {curriculumStoryline.map((s, i) => (
-              <li key={s.module} className="relative flex gap-4 pb-5 last:pb-0">
+              <li key={s.module} className="relative flex gap-4 pb-6 last:pb-0">
                 {i < curriculumStoryline.length - 1 && (
                   <span className="absolute left-[19px] top-11 h-[calc(100%-3rem)] w-px bg-neutral-200" />
                 )}
@@ -77,21 +77,29 @@ export default function Curriculum() {
               </li>
             ))}
           </ol>
-          <div className="card hover-lift mt-8 flex items-center justify-between gap-3 bg-neutral-50 px-5 py-4">
-            <p className="text-sm text-neutral-600">
-              <span aria-hidden="true">💡 </span>复习时建议跟着这条线走：先框架、再笔记、后刷题。每个板块页顶部都有同款导学。
+          <aside className="card h-fit bg-neutral-50 p-5 lg:sticky lg:top-20">
+            <p className="text-sm font-semibold text-neutral-900">复习时跟着这条线走</p>
+            <div className="mt-4 flex items-center gap-2 text-xs font-medium text-neutral-600">
+              <span className="rounded-md bg-white px-2 py-1">框架</span>
+              <ArrowRight className="h-3 w-3 text-neutral-400" />
+              <span className="rounded-md bg-white px-2 py-1">笔记</span>
+              <ArrowRight className="h-3 w-3 text-neutral-400" />
+              <span className="rounded-md bg-white px-2 py-1">刷题</span>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-neutral-500">
+              先建立整体结构，再深入章节，最后用题目检验记忆。每个板块页顶部都有同款导学。
             </p>
             <Link
               to="/module/投资规划"
-              className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-neutral-900 hover:underline"
+              className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-neutral-900 hover:underline"
             >
               看一个样板
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
-          </div>
-        </>
+          </aside>
+        </div>
       ) : (
-        <div className="mt-8 grid gap-3 sm:grid-cols-2">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {modules.map((m) => {
             const pct = Math.round((m.questions / totalQuestions) * 100)
             const hasContent = m.name === CONTENT_MODULE
@@ -100,7 +108,7 @@ export default function Curriculum() {
               <Link
                 key={m.name}
                 to={`/module/${encodeURIComponent(m.name)}`}
-                className="card hover-lift group block p-5"
+                className="card hover-lift group flex h-full flex-col p-5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="font-medium text-neutral-900">{m.name}</h3>
@@ -111,7 +119,7 @@ export default function Curriculum() {
                     {guide.tagline}
                   </p>
                 )}
-                <p className="mt-2 text-sm text-neutral-400">
+                <p className="mt-auto pt-3 text-sm text-neutral-400">
                   {m.chapters.length > 0 ? `${m.chapters.length} 章 · ` : ''}
                   {m.questions} 题 · 权重 {pct}%
                   {hasContent && ` · 已收录 ${knowledgeChapters.length} 章笔记 / ${QUESTION_COUNT} 张闪卡`}

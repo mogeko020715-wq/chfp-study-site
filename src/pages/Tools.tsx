@@ -7,6 +7,15 @@ import { getSession } from '@/lib/account'
 
 const sliderCls = 'w-full accent-neutral-900'
 const labelCls = 'text-xs text-neutral-500'
+const toolLinks = [
+  ['家庭财务体检', 'family-ratios'],
+  ['年终奖计税', 'bonus-tax'],
+  ['教育金规划', 'education-fund'],
+  ['养老缺口测算', 'pension-pillars'],
+  ['紧急备用金', 'emergency-fund'],
+  ['存款保险', 'deposit-insurance'],
+  ['定投复利', 'compound-interest'],
+] as const
 
 type ToolInputs = {
   checkup: { income: number; expense: number; liquid: number; invest: number; networth: number; debt: number }
@@ -55,7 +64,7 @@ function ToolSection({
   children: React.ReactNode
 }) {
   return (
-    <section className="card mt-6 p-5 sm:p-6">
+    <section id={conceptId} className="card mt-6 scroll-mt-20 p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="text-base font-semibold text-neutral-900">{title}</h3>
@@ -482,12 +491,24 @@ export default function ToolsPage() {
   return (
     <div className="min-h-screen bg-white text-neutral-900 antialiased">
       <Nav masteredCount={count} />
-      <main className="mx-auto max-w-3xl px-4 pt-12 pb-16 sm:px-6">
-        <section className="py-8">
-          <h2 className="text-title">理财工具箱</h2>
-          <p className="text-body mt-2">
+      <main className="mx-auto max-w-5xl px-4 pt-12 pb-16 sm:px-6">
+        <section className="py-8 sm:py-10">
+          <h1 className="text-title">理财工具箱</h1>
+          <p className="text-body mt-2 max-w-2xl">
             概念图鉴讲原理，这里用你自己的数字算。输入自动保存在本机，下次打开还在。
           </p>
+
+          <nav aria-label="工具快速导航" className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+            {toolLinks.map(([label, id]) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className="rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-center text-sm text-neutral-600 transition-colors hover:border-neutral-400 hover:text-neutral-900"
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
 
           <ToolSection title="家庭财务体检" subtitle="输入你的收支与资产，看四项关键指标健不健康" conceptId="family-ratios">
             <CheckupTool v={inputs.checkup} set={patch('checkup')} />

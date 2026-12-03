@@ -16,10 +16,10 @@ const MODULE_WITH_CONTENT = '投资规划'
 function ModuleHeader({ m }: { m: CourseModule }) {
   const pct = Math.round((m.questions / totalQuestions) * 100)
   return (
-    <>
-      <div className="flex items-baseline justify-between gap-4">
+    <section className="card bg-neutral-50 p-5 sm:p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
         <h1 className="text-title sm:text-3xl">{m.name}</h1>
-        <span className="shrink-0 text-sm text-neutral-500">
+        <span className="text-sm text-neutral-500">
           {m.questions} 题 · 权重 {pct}%
         </span>
       </div>
@@ -30,7 +30,7 @@ function ModuleHeader({ m }: { m: CourseModule }) {
         <p className="mt-3 text-sm leading-relaxed text-neutral-500">{m.chapters.join(' · ')}</p>
       )}
       {m.note && <p className="mt-1 text-sm text-neutral-500">{m.note}</p>}
-    </>
+    </section>
   )
 }
 
@@ -49,7 +49,7 @@ function ChapterList() {
 
   return (
     <>
-      <div className="mt-10 flex items-center justify-between">
+      <div className="mt-10 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <h2 className="text-section">章节笔记</h2>
         <Link
           to="/flashcards"
@@ -64,12 +64,12 @@ function ChapterList() {
         Notion 学习库（2026-09-08）。点击章节进入知识点列表。
       </p>
 
-      <ol className="mt-6 space-y-2">
+      <ol className="mt-6 grid gap-3 md:grid-cols-2">
         {knowledgeChapters.map((c, i) => (
           <li key={c.title}>
             <Link
               to={`/module/${encodeURIComponent(MODULE_WITH_CONTENT)}/chapter/${encodeURIComponent(c.title)}`}
-              className="card hover-lift group flex items-center gap-3 px-4 py-3.5"
+              className="card hover-lift group flex h-full items-center gap-3 px-4 py-3.5"
             >
               <span className="w-6 shrink-0 text-right font-mono text-sm text-neutral-400">
                 {String(i + 1).padStart(2, '0')}
@@ -113,7 +113,7 @@ export default function ModulePage() {
   return (
     <div className="min-h-screen bg-white text-neutral-900 antialiased">
       <Nav masteredCount={count} />
-      <main className="mx-auto max-w-3xl px-4 pb-20 pt-20 sm:px-6">
+      <main className="mx-auto max-w-5xl px-4 pb-20 pt-20 sm:px-6">
         <Link
           to="/"
           className="inline-flex items-center gap-1 text-sm text-neutral-500 hover:text-neutral-900"

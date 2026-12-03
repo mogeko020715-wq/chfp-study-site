@@ -219,8 +219,8 @@ export default function Flashcards() {
   }, [cur, flipped, feedback, grade, go])
 
   return (
-    <section id="flashcards" className="reading-col mx-auto scroll-mt-16 px-4 py-14 sm:px-6">
-      <h2 className="text-title">知识闪卡</h2>
+    <section id="flashcards" className="reading-col mx-auto scroll-mt-16 px-4 py-10 sm:px-6 sm:py-14">
+      <h1 className="text-title">知识闪卡</h1>
       <p className="text-body mt-3">
         题目来自「投资规划」习题库全量 {questions.length} 题，覆盖概述、投资需求分析、基础资产（债券 / 股票）。
         点击卡片或按空格翻面，翻面后用 1-4 评分，系统会按记忆曲线安排下次复习。
@@ -244,7 +244,7 @@ export default function Flashcards() {
             {m.label}
           </button>
         ))}
-        <span className="ml-auto text-sm text-neutral-500">
+        <span className="w-full pt-1 text-sm text-neutral-500 sm:ml-auto sm:w-auto sm:pt-0">
           今日已复习 {studiedToday} · 连续 {streak} 天 · 待复习 {due} 张
         </span>
       </div>
@@ -289,11 +289,11 @@ export default function Flashcards() {
             >
               {/* 正面 */}
               <div className="flashcard-face card flex flex-col p-6">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-neutral-500">
+                <div className="flex items-start justify-between gap-3 text-sm">
+                  <span className="shrink-0 text-neutral-500">
                     {Math.min(pos + 1, list.length)} / {list.length}
                   </span>
-                  <span className="flex items-center gap-2 text-neutral-500">
+                  <span className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-right text-neutral-500">
                     {[q.chapter, q.theme].filter(Boolean).map((t) => (
                       <span key={t}>{t}</span>
                     ))}
@@ -354,12 +354,12 @@ export default function Flashcards() {
               feedback ? (
                 <p className="text-center text-sm text-neutral-500">{feedback}</p>
               ) : (
-                <div className="flex flex-wrap items-center justify-center gap-2">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {GRADES.map((g) => (
                     <button
                       key={g.key}
                       onClick={() => grade(g.key)}
-                      className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-sm transition-colors ${
+                      className={`flex items-center justify-center gap-2 rounded-lg border px-2 py-2 text-sm transition-colors sm:px-4 ${
                         g.solid
                           ? 'border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-700'
                           : 'border-neutral-300 bg-white text-neutral-700 hover:border-neutral-500'

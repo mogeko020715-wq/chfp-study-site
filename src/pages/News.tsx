@@ -331,7 +331,7 @@ export default function NewsPage() {
   return (
     <div className="min-h-screen bg-white text-neutral-900 antialiased">
       <Nav masteredCount={count} />
-      <main className="mx-auto max-w-3xl px-4 pb-20 pt-20 sm:px-6">
+      <main className="mx-auto max-w-5xl px-4 pb-20 pt-20 sm:px-6">
         <Link
           to="/"
           className="inline-flex items-center gap-1 text-sm text-neutral-500 hover:text-neutral-900"
@@ -340,11 +340,11 @@ export default function NewsPage() {
           返回学习框架
         </Link>
 
-        <div className="mt-6 flex items-baseline justify-between gap-4">
+        <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
           <h1 className="text-title sm:text-3xl">行业资讯 · 考情雷达</h1>
-          {feed && <span className="shrink-0 text-sm text-neutral-400">更新于 {feed.meta.updatedAt.slice(0, 16).replace('T', ' ')}</span>}
+          {feed && <span className="text-sm text-neutral-400">更新于 {feed.meta.updatedAt.slice(0, 16).replace('T', ' ')}</span>}
         </div>
-        <p className="text-body mt-3">
+        <p className="text-body mt-3 max-w-3xl">
           市场动态与考情复盘：每条资讯都挂上对应的课程板块——新闻即教材。板块标签可直接点进导学页。
         </p>
 
@@ -355,14 +355,17 @@ export default function NewsPage() {
           </div>
         )}
 
-        <div className="mt-6 flex gap-2 border-b border-neutral-200">
+        <div className="mt-6 inline-flex rounded-xl bg-neutral-100 p-1" role="tablist" aria-label="资讯类型">
           {TABS.map((t) => (
             <button
               key={t.key}
+              type="button"
+              role="tab"
+              aria-selected={tab === t.key}
               onClick={() => setTab(t.key)}
-              className={`px-4 py-2 text-sm transition-colors ${
+              className={`rounded-lg px-5 py-2 text-sm transition-colors ${
                 tab === t.key
-                  ? 'border-b-2 border-neutral-900 font-medium text-neutral-900'
+                  ? 'bg-white font-medium text-neutral-900 shadow-sm'
                   : 'text-neutral-500 hover:text-neutral-900'
               }`}
             >
@@ -389,17 +392,19 @@ export default function NewsPage() {
                 return (
                   <section key={date}>
                     <h2 className="text-caption mt-6 font-mono first:mt-0">{date}</h2>
-                    <div className="mt-2 space-y-3">
+                    <div className="mt-3 grid items-start gap-4 md:grid-cols-2">
                       {items.map((d) => (
                         <DailyCard key={d.id} d={d} />
                       ))}
                     </div>
                     {practice.length > 0 && (
-                      <div className="mt-3 space-y-2">
+                      <div className="mt-5">
                         <p className="text-sm text-neutral-500">✏️ 今日实战 · 用真实行情练手（{practice.length} 题）</p>
-                        {practice.map((p) => (
-                          <PracticeCard key={p.id} p={p} />
-                        ))}
+                        <div className="mt-2 grid items-start gap-3 md:grid-cols-2">
+                          {practice.map((p) => (
+                            <PracticeCard key={p.id} p={p} />
+                          ))}
+                        </div>
                       </div>
                     )}
                   </section>
@@ -415,7 +420,7 @@ export default function NewsPage() {
                   第一份周报生成中——每周日晚自动汇总本周日报。
                 </p>
               )}
-              <div className="space-y-4">
+              <div className="mx-auto max-w-3xl space-y-4">
                 {feed?.weekly.map((w) => <WeeklyCard key={w.id} w={w} />)}
               </div>
             </>
@@ -428,7 +433,7 @@ export default function NewsPage() {
                   季报随季度末自动生成，包含趋势梳理与「教材口径提示」。
                 </p>
               )}
-              <div className="space-y-4">
+              <div className="mx-auto max-w-3xl space-y-4">
                 {feed?.quarterly.map((q) => <QuarterlyCard key={q.id} q={q} />)}
               </div>
             </>

@@ -65,8 +65,8 @@ export default function Nav({ masteredCount }: { masteredCount: number }) {
         scrolled ? 'border-neutral-200 bg-white/90 backdrop-blur' : 'border-transparent bg-white'
       }`}
     >
-      <div className="mx-auto flex h-12 max-w-3xl items-center justify-between px-4 sm:px-6">
-        <Link to="/" className="text-sm font-semibold text-neutral-900">
+      <div className="mx-auto flex h-12 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
+        <Link to="/" className="whitespace-nowrap text-sm font-semibold text-neutral-900">
           CHFP 学习站
         </Link>
         <nav className="hidden items-center gap-5 sm:flex">
@@ -133,14 +133,15 @@ export default function Nav({ masteredCount }: { masteredCount: number }) {
             </DropdownMenuContent>
           </DropdownMenu>
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3">
           <button
             type="button"
             onClick={() => setDialog(user ? 'manage' : 'login')}
+            aria-label={user ? `管理账户：${user}` : '登录'}
             className="flex items-center gap-1 text-sm text-neutral-500 transition-colors hover:text-neutral-900"
           >
             <UserRound className="h-4 w-4" />
-            {user ?? '登录'}
+            <span className="hidden sm:inline">{user ?? '登录'}</span>
           </button>
           <button
             type="button"
@@ -150,7 +151,7 @@ export default function Nav({ masteredCount }: { masteredCount: number }) {
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
-          <span className="text-sm text-neutral-500">
+          <span className="hidden text-sm text-neutral-500 sm:inline">
             已掌握 <span className="font-medium text-neutral-900">{masteredCount}</span>
           </span>
           <button
@@ -171,7 +172,7 @@ export default function Nav({ masteredCount }: { masteredCount: number }) {
             onClick={() => setMenuOpen(false)}
             aria-hidden="true"
           />
-          <nav className="relative z-50 border-t border-neutral-200 bg-white px-4 py-2 sm:hidden">
+          <nav className="relative z-50 max-h-[calc(100vh-3rem)] overflow-y-auto border-t border-neutral-200 bg-white px-4 py-2 sm:hidden">
           {allLinks.map((l) => (
             <NavLink
               key={l.to}
@@ -187,6 +188,9 @@ export default function Nav({ masteredCount }: { masteredCount: number }) {
               {l.label}
             </NavLink>
           ))}
+          <div className="mt-2 border-t border-neutral-200 px-3 py-3 text-sm text-neutral-500">
+            已掌握 <span className="font-medium text-neutral-900">{masteredCount}</span>
+          </div>
         </nav>
         </>
       )}

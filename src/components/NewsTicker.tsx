@@ -10,7 +10,8 @@ export default function NewsTicker() {
   if (error || items.length === 0) return null
 
   return (
-    <div className="news-ticker group flex items-center gap-3 border-b border-neutral-200 bg-neutral-50 px-4 py-2 sm:px-6">
+    <div className="border-b border-neutral-200 bg-neutral-50">
+      <div className="news-ticker group mx-auto flex max-w-5xl items-center gap-3 px-4 py-2 sm:px-6">
       <Link
         to="/news"
         className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-neutral-900 hover:underline"
@@ -46,6 +47,7 @@ export default function NewsTicker() {
       >
         全部 →
       </Link>
+      </div>
     </div>
   )
 }

@@ -68,7 +68,7 @@ function ExamQuestionCard({
   }
 
   return (
-    <article className="card p-5">
+    <article className="card p-4 sm:p-5">
       <p className="text-[0.9375rem] leading-relaxed font-medium text-neutral-900">
         <span className="mr-2 text-neutral-400">{q.no}.</span>
         {q.stem}
@@ -245,7 +245,7 @@ export default function ExamsPage() {
   }
 
   const chipCls = (on: boolean) =>
-    `rounded-full border px-3 py-1 text-sm transition-colors ${
+    `shrink-0 rounded-full border px-3 py-1 text-sm transition-colors ${
       on
         ? 'border-neutral-900 bg-neutral-900 text-white'
         : 'border-neutral-300 bg-white text-neutral-600 hover:border-neutral-500'
@@ -254,10 +254,10 @@ export default function ExamsPage() {
   return (
     <div className="min-h-screen bg-white text-neutral-900 antialiased">
       <Nav masteredCount={count} />
-      <main className="mx-auto max-w-3xl px-4 pt-12 pb-16 sm:px-6">
-        <section className="py-8">
-          <h2 className="text-title">真题试卷</h2>
-          <p className="text-body mt-2">
+      <main className="mx-auto max-w-5xl px-4 pt-12 pb-16 sm:px-6">
+        <section className="py-8 sm:py-10">
+          <h1 className="text-title">真题试卷</h1>
+          <p className="text-body mt-2 max-w-2xl">
             CHFP 三科模拟卷原题入库，登录后作答、即时判分，成绩按账号保存在本机。
           </p>
 
@@ -276,12 +276,12 @@ export default function ExamsPage() {
                 {s.name.split(' · ')[0]}
               </button>
             ))}
-            <span className="ml-auto text-sm text-neutral-500">
+            <span className="w-full text-sm text-neutral-500 sm:ml-auto sm:w-auto">
               {score.answered} / {subject.total} 题 · 得分 <span className="font-semibold text-neutral-900">{score.got}</span> / 100
             </span>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2">
+          <div className="mt-4 flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {subject.cases.map((c, i) => (
               <button key={i} type="button" aria-pressed={caseIdx === i && !wrongBook} onClick={() => { setCaseIdx(i); setWrongOnly(false); setUnDoneOnly(false); setWrongBook(false) }} className={chipCls(caseIdx === i && !wrongBook)}>
                 {c.title || `第 ${i + 1} 部分`}
@@ -297,7 +297,7 @@ export default function ExamsPage() {
             >
               错题本{wrongBookItems.length > 0 && `（${wrongBookItems.length}）`}
             </button>
-            <span className="ml-auto flex items-center gap-1.5 text-sm">
+            <span className="ml-0 flex shrink-0 items-center gap-1.5 text-sm sm:ml-auto">
               <input
                 type="number"
                 min={1}
@@ -344,13 +344,13 @@ export default function ExamsPage() {
           )}
 
           {currentCase.scenario && (
-            <div className="card mt-5 bg-neutral-50 p-5">
+            <div className="card mx-auto mt-5 max-w-3xl bg-neutral-50 p-4 sm:p-5">
               <p className="text-sm leading-relaxed whitespace-pre-line text-neutral-700">{currentCase.scenario}</p>
             </div>
           )}
 
           {!user && (
-            <div className="mt-5 flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <div className="mx-auto mt-5 flex max-w-3xl flex-wrap items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
               <LockKeyhole className="h-4 w-4 shrink-0" />
               当前未登录：题目可浏览，登录后才可以作答与计分。
               <button
@@ -364,7 +364,7 @@ export default function ExamsPage() {
           )}
 
           {wrongBook ? (
-            <div className="mt-5 space-y-4">
+            <div className="mx-auto mt-5 max-w-3xl space-y-4">
               {wrongBookItems.length === 0 ? (
                 <p className="py-12 text-center text-neutral-500">本科目还没有答错的题——保持住 🎉</p>
               ) : (
@@ -393,7 +393,7 @@ export default function ExamsPage() {
               )}
             </div>
           ) : (
-            <div className="mt-5 space-y-4">
+            <div className="mx-auto mt-5 max-w-3xl space-y-4">
               {shownQuestions.length === 0 ? (
                 <p className="py-12 text-center text-neutral-500">
                   {wrongOnly ? '本板块没有答错的题——保持住 🎉' : unDoneOnly ? '本板块全部答过了 🎉' : '暂无题目'}

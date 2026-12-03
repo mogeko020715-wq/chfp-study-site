@@ -16,7 +16,7 @@ export default function ChapterPage() {
     return (
       <div className="min-h-screen bg-white text-neutral-900 antialiased">
         <Nav masteredCount={count} />
-        <main className="mx-auto max-w-3xl px-4 pb-20 pt-20 sm:px-6">
+        <main className="mx-auto max-w-5xl px-4 pb-20 pt-20 sm:px-6">
           <Link to="/" className="inline-flex items-center gap-1 text-sm text-neutral-500 hover:text-neutral-900">
             <ArrowLeft className="h-3.5 w-3.5" />
             返回学习框架
@@ -33,7 +33,7 @@ export default function ChapterPage() {
   return (
     <div className="min-h-screen bg-white text-neutral-900 antialiased">
       <Nav masteredCount={count} />
-      <main className="mx-auto max-w-3xl px-4 pb-20 pt-20 sm:px-6">
+      <main className="mx-auto max-w-5xl px-4 pb-20 pt-20 sm:px-6">
         <Link
           to={`/module/${encodeURIComponent('投资规划')}`}
           className="inline-flex items-center gap-1 text-sm text-neutral-500 hover:text-neutral-900"
@@ -55,12 +55,12 @@ export default function ChapterPage() {
         )}
 
         {points.length > 0 ? (
-          <ol className="mt-8 space-y-2">
+          <ol className="mt-8 grid gap-3 md:grid-cols-2">
             {points.map((p, i) => (
               <li key={i}>
                 <Link
                   to={`/module/${encodeURIComponent('投资规划')}/chapter/${encodeURIComponent(ch.title)}/point/${i}`}
-                  className="card hover-lift group flex items-center gap-3 px-4 py-3.5"
+                  className="card hover-lift group flex h-full items-center gap-3 px-4 py-3.5"
                 >
                   <span className="w-6 shrink-0 text-right font-mono text-sm text-neutral-400">
                     {String(i + 1).padStart(2, '0')}

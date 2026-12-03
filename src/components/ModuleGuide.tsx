@@ -20,6 +20,7 @@ export default function ModuleGuideView({ guide }: { guide: ModuleGuide }) {
         <p className="text-body mt-2 text-[0.9375rem]">{guide.scenario.body}</p>
       </section>
 
+      <div className="grid items-start gap-10 lg:grid-cols-2">
       {/* 知识框架：分层结构图 */}
       <section>
         <h2 className="text-section flex items-center gap-2">
@@ -89,6 +90,7 @@ export default function ModuleGuideView({ guide }: { guide: ModuleGuide }) {
           ))}
         </ol>
       </section>
+      </div>
 
       {/* 核心概念预习 */}
       <section>
@@ -97,7 +99,7 @@ export default function ModuleGuideView({ guide }: { guide: ModuleGuide }) {
           核心概念预习
         </h2>
         <p className="text-caption mt-1">先用大白话认一遍脸，读笔记和刷题时就不陌生了。</p>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {guide.concepts.map((c) => (
             <div key={c.term} className="card px-4 py-3.5">
               <p className="font-medium text-neutral-900">{c.term}</p>

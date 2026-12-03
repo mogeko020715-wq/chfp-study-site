@@ -104,8 +104,8 @@ export default function Quiz() {
 
   return (
     <section id="quiz" className="scroll-mt-16 border-t border-neutral-200 bg-neutral-50">
-      <div className="mx-auto reading-col px-4 py-14 sm:px-6">
-        <h2 className="text-title">自测刷题</h2>
+      <div className="mx-auto reading-col px-4 py-10 sm:px-6 sm:py-14">
+        <h1 className="text-title">自测刷题</h1>
         <p className="text-body mt-3">
           先在心中默答，揭晓后按「不会 / 蒙对 / 确定会」三档诚实自评——不会的题明天自动进入闪卡待复习队列。
           {quickLimit > 0 && mode === 'rand' && (
@@ -149,10 +149,10 @@ export default function Quiz() {
           ))}
         </div>
 
-        <div className="card mt-8 p-6">
+        <div className="card mt-8 p-4 sm:p-6">
           {phase !== 'finished' && q ? (
             <>
-              <div className="mb-2 flex items-center justify-between text-sm text-neutral-500">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm text-neutral-500">
                 <span>
                   第 {pos + 1} / {total} 题
                   {mode === 'mock' && ' · 模拟卷'}

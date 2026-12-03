@@ -50,7 +50,7 @@ export default function PointPage() {
     <div className="min-h-screen bg-white text-neutral-900 antialiased">
       <Nav masteredCount={count} />
       <main className="mx-auto max-w-3xl px-4 pb-20 pt-20 sm:px-6">
-        <nav className="flex items-center gap-1 text-sm text-neutral-500">
+        <nav className="flex flex-wrap items-center gap-x-1 gap-y-2 text-sm text-neutral-500">
           <Link to="/" className="hover:text-neutral-900">
             学习框架
           </Link>
@@ -83,18 +83,18 @@ export default function PointPage() {
           )}
         </div>
 
-        <div className="mt-10 flex items-center justify-between border-t border-neutral-200 pt-6 text-sm">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 pt-6 text-sm">
           {prev !== null ? (
-            <Link to={`${chapterBase}/point/${prev}`} className="text-neutral-500 hover:text-neutral-900">
+            <Link to={`${chapterBase}/point/${prev}`} className="rounded-lg border border-neutral-200 px-3 py-2 text-neutral-600 transition-colors hover:border-neutral-400 hover:text-neutral-900">
               ← 上一个知识点
             </Link>
           ) : (
-            <Link to={chapterBase} className="text-neutral-500 hover:text-neutral-900">
+            <Link to={chapterBase} className="rounded-lg border border-neutral-200 px-3 py-2 text-neutral-600 transition-colors hover:border-neutral-400 hover:text-neutral-900">
               ← 返回章节列表
             </Link>
           )}
           {next !== null && (
-            <Link to={`${chapterBase}/point/${next}`} className="text-neutral-500 hover:text-neutral-900">
+            <Link to={`${chapterBase}/point/${next}`} className="rounded-lg border border-neutral-200 px-3 py-2 text-neutral-600 transition-colors hover:border-neutral-400 hover:text-neutral-900">
               下一个知识点 →
             </Link>
           )}

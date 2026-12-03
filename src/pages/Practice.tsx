@@ -177,15 +177,15 @@ export default function PracticePage() {
     <div className="min-h-screen bg-white text-neutral-900 antialiased">
       <Nav masteredCount={count} />
       <main className="mx-auto max-w-5xl px-4 pt-12 pb-16 sm:px-6">
-        <section className="py-8">
+        <section className="py-8 sm:py-10">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 className="text-title">实战练习</h2>
+            <h1 className="text-title">实战练习</h1>
             <span className="text-sm text-neutral-500">
               {finished ? '已完成' : `第 ${clampedPos + 1} 题 / 共 ${list.length} 题`} · 已解锁 {solvedCount}
             </span>
           </div>
           <p className="text-body mt-2">
-            场景化考题：答对才解锁右侧的完整概念详情；答错不公布答案，再想想。
+            场景化考题：答对才解锁完整概念详情；答错不公布答案，再想想。
             进度自动保存；键盘 1/2/3 选选项，←/→ 切换题目。
           </p>
 
@@ -195,7 +195,7 @@ export default function PracticePage() {
                 {c === ALL ? `${ALL}（${practiceByCat(null).length}）` : c}
               </button>
             ))}
-            <div className="ml-auto flex items-center gap-1">
+            <div className="ml-0 flex items-center gap-1 sm:ml-auto">
               <button
                 type="button"
                 onClick={goPrev}
@@ -218,7 +218,7 @@ export default function PracticePage() {
           </div>
 
           {finished ? (
-            <div className="card mt-8 p-10 text-center">
+            <div className="card mt-8 p-6 text-center sm:p-10">
               <h3 className="text-xl font-bold text-neutral-900">本组练习完成</h3>
               <p className="mt-2 text-neutral-600">
                 共 {list.length} 题 · 已解锁 {solvedCount} 题 · 尝试 {attempts} 次 · 答错 {misses} 次
@@ -251,7 +251,7 @@ export default function PracticePage() {
             item && (
               <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
                 {/* 左：题干与选项 */}
-                <div>
+                <div className="card p-5 sm:p-6">
                   <h3 className="text-xl leading-relaxed font-semibold text-neutral-900 sm:text-2xl">
                     {item.title}
                   </h3>

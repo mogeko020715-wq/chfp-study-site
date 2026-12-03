@@ -53,7 +53,7 @@ export default function AnalysisPage() {
   return (
     <div className="min-h-screen bg-white text-neutral-900 antialiased">
       <Nav masteredCount={count} />
-      <main className="mx-auto max-w-3xl px-4 pb-20 pt-20 sm:px-6">
+      <main className="mx-auto max-w-5xl px-4 pb-20 pt-20 sm:px-6">
         <Link
           to="/"
           className="inline-flex items-center gap-1 text-sm text-neutral-500 hover:text-neutral-900"
@@ -62,10 +62,10 @@ export default function AnalysisPage() {
           返回学习框架
         </Link>
 
-        <div className="mt-6 flex items-baseline justify-between gap-4">
+        <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
           <h1 className="text-title sm:text-3xl">数据复盘</h1>
           {archive?.meta.updatedAt && (
-            <span className="shrink-0 text-sm text-neutral-400">
+            <span className="text-sm text-neutral-400">
               更新于 {archive.meta.updatedAt.slice(0, 16).replace('T', ' ')}
             </span>
           )}
@@ -117,7 +117,7 @@ export default function AnalysisPage() {
         {arcErr && <p className="text-caption mt-2">archive.json 暂时不可用。</p>}
         {records.length > 0 && (
           <div className="card mt-4 overflow-x-auto">
-            <table className="w-full border-collapse whitespace-nowrap">
+            <table className="w-full min-w-[600px] border-collapse whitespace-nowrap">
               <thead>
                 <tr className="border-b border-neutral-200 text-left text-xs text-neutral-400">
                   <th className="px-3 py-2 font-medium">日期</th>
@@ -154,7 +154,7 @@ export default function AnalysisPage() {
         </p>
         {heat.rows.length > 0 && (
           <div className="card mt-4 overflow-x-auto">
-            <table className="w-full border-collapse whitespace-nowrap text-sm">
+            <table className="w-full min-w-[720px] border-collapse whitespace-nowrap text-sm">
               <thead>
                 <tr className="border-b border-neutral-200 text-left text-xs text-neutral-400">
                   <th className="px-3 py-2 font-medium">板块</th>
