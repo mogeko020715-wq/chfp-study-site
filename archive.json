@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "updatedAt": "2026-11-19T17:07:55+08:00"
+    "updatedAt": "2026-12-21T17:07:45+08:00"
   },
   "records": [
     {
@@ -449,6 +449,261 @@
       "fx": {
         "close": 6.6657,
         "pct": -0.06
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "boardsUp": [],
+      "boardsDown": [],
+      "index": {
+        "close": 3667.76,
+        "pct": 0.4
+      },
+      "gold": {
+        "close": 7.348,
+        "pct": -0.85
+      },
+      "fx": {
+        "close": 6.6606,
+        "pct": -0.04
+      },
+      "backfilled": true
+    },
+    {
+      "date": "2026-12-03",
+      "boardsUp": [],
+      "boardsDown": [],
+      "index": {
+        "close": 3664.02,
+        "pct": -0.1
+      },
+      "gold": {
+        "close": 7.499,
+        "pct": 2.05
+      },
+      "fx": {
+        "close": 6.6595,
+        "pct": -0.02
+      },
+      "backfilled": true
+    },
+    {
+      "date": "2026-12-04",
+      "boardsUp": [],
+      "boardsDown": [],
+      "index": {
+        "close": 3618.69,
+        "pct": -1.24
+      },
+      "gold": {
+        "close": 7.428,
+        "pct": -0.95
+      },
+      "fx": {
+        "close": 6.6634,
+        "pct": 0.06
+      },
+      "backfilled": true
+    },
+    {
+      "date": "2026-12-07",
+      "boardsUp": [],
+      "boardsDown": [],
+      "index": {
+        "close": 3600.62,
+        "pct": -0.5
+      },
+      "gold": {
+        "close": 7.663,
+        "pct": 3.16
+      },
+      "fx": {
+        "close": 6.6661,
+        "pct": 0.04
+      },
+      "backfilled": true
+    },
+    {
+      "date": "2026-12-08",
+      "boardsUp": [],
+      "boardsDown": [],
+      "index": {
+        "close": 3639.59,
+        "pct": 1.08
+      },
+      "gold": {
+        "close": 7.72,
+        "pct": 0.74
+      },
+      "fx": {
+        "close": 6.6746,
+        "pct": 0.13
+      },
+      "backfilled": true
+    },
+    {
+      "date": "2026-12-09",
+      "boardsUp": [],
+      "boardsDown": [],
+      "index": {
+        "close": 3635.07,
+        "pct": -0.12
+      },
+      "gold": {
+        "close": 7.655,
+        "pct": -0.84
+      },
+      "fx": {
+        "close": 6.6733,
+        "pct": -0.02
+      },
+      "backfilled": true
+    },
+    {
+      "date": "2026-12-10",
+      "boardsUp": [],
+      "boardsDown": [],
+      "index": {
+        "close": 3652.71,
+        "pct": 0.49
+      },
+      "gold": {
+        "close": 7.709,
+        "pct": 0.71
+      },
+      "fx": {
+        "close": 6.676,
+        "pct": 0.04
+      },
+      "backfilled": true
+    },
+    {
+      "date": "2026-12-11",
+      "boardsUp": [],
+      "boardsDown": [],
+      "index": {
+        "close": 3629.1,
+        "pct": -0.65
+      },
+      "gold": {
+        "close": 7.473,
+        "pct": -3.06
+      },
+      "fx": {
+        "close": 6.6806,
+        "pct": 0.07
+      },
+      "backfilled": true
+    },
+    {
+      "date": "2026-12-14",
+      "boardsUp": [],
+      "boardsDown": [],
+      "index": {
+        "close": 3632.59,
+        "pct": 0.1
+      },
+      "gold": {
+        "close": 7.574,
+        "pct": 1.35
+      },
+      "fx": {
+        "close": 6.694,
+        "pct": 0.2
+      },
+      "backfilled": true
+    },
+    {
+      "date": "2026-12-15",
+      "boardsUp": [],
+      "boardsDown": [],
+      "index": {
+        "close": 3627.56,
+        "pct": -0.14
+      },
+      "gold": {
+        "close": 7.563,
+        "pct": -0.15
+      },
+      "fx": {
+        "close": 6.699,
+        "pct": 0.07
+      },
+      "backfilled": true
+    },
+    {
+      "date": "2026-12-16",
+      "boardsUp": [],
+      "boardsDown": [],
+      "index": {
+        "close": 3622.14,
+        "pct": -0.15
+      },
+      "gold": {
+        "close": 7.546,
+        "pct": -0.22
+      },
+      "fx": {
+        "close": 6.7101,
+        "pct": 0.17
+      },
+      "backfilled": true
+    },
+    {
+      "date": "2026-12-17",
+      "boardsUp": [],
+      "boardsDown": [],
+      "index": {
+        "close": 3616.04,
+        "pct": -0.17
+      },
+      "gold": {
+        "close": 7.557,
+        "pct": 0.15
+      },
+      "fx": {
+        "close": 6.7049,
+        "pct": -0.08
+      },
+      "backfilled": true
+    },
+    {
+      "date": "2026-12-18",
+      "boardsUp": [],
+      "boardsDown": [],
+      "index": {
+        "close": 3619.74,
+        "pct": 0.1
+      },
+      "gold": {
+        "close": 7.523,
+        "pct": -0.45
+      },
+      "fx": {
+        "close": 6.703,
+        "pct": -0.03
+      },
+      "backfilled": true
+    },
+    {
+      "date": "2026-12-21",
+      "boardsUp": [
+        "软件开发",
+        "数字媒体",
+        "影视院线"
+      ],
+      "boardsDown": [],
+      "index": {
+        "close": 3624.26,
+        "pct": 0.12
+      },
+      "gold": {
+        "close": 7.493,
+        "pct": -0.4
+      },
+      "fx": {
+        "close": 6.7063,
+        "pct": 0.18
       }
     }
   ]
